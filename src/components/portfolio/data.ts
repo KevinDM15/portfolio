@@ -70,7 +70,7 @@ export type Work = { title: string; client: { name: string; short: string; url: 
 /** the work ledger: what can be shown in public; the rest of the work is private and lives in Experiencia */
 export const work: Work[] = [
 	{
-		title: 'Pling, tu notificación de tecnología y curiosidades', client: { name: 'Pling', short: 'PL', url: '' }, stack: [], when: '2026',
+		title: 'Pling, tu notificación de tecnología y curiosidades', client: { name: 'Pling', short: 'PL', url: 'https://www.youtube.com/@soypling' }, stack: [], when: '2026',
 		text: 'Shorts verticales con noticias de tecnología y curiosidades, contados por Pling. Un proyecto propio.',
 		media: { kind: 'video', src: '/media/pling.mp4', poster: '/media/pling.jpg', ratio: '9/16', caption: 'cuatro shorts de Pling', icons: [] },
 	},
