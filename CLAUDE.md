@@ -36,7 +36,8 @@ src/
 │       ├── data.ts                 # everything the landing says: sections, companies, stack, jobs, credentials, contact
 │       ├── build.ts                # commit sha and build date (build time only)
 │       ├── sections/               # one Astro component per section (Header, Hero, TechBand, About, Orbit, Projects,
-│       │                           #   Experience, Timeline, Credentials, Waves, Contact, Clock, Footer)
+│       │                           #   Experience, Timeline, Credentials, Waves, Contact, Clock, Footer); a project's
+│       │                           #   Preview picks its Media (demo video from public/media) or its Schematic
 │       ├── behaviours/             # one module per client concern (clock, copy-email, contact-form, hud, clamp, orbit,
 │       │                           #   reveal, portrait, header, network); index.ts starts them against [data-kd]
 │       └── styles/                 # one stylesheet per section, imported in cascade order from Portfolio.astro

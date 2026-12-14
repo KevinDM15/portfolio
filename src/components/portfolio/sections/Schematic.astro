@@ -1,5 +1,6 @@
 ---
 /* a project's architecture drawn from data: chamfered boxes, links with a diamond at the target, the stack marks below */
+import Caption from './Caption.astro';
 import type { Schematic } from '../data';
 interface Props { schematic: Schematic; title: string }
 const { schematic, title } = Astro.props;
@@ -36,8 +37,5 @@ const edge = (from: string, to: string) => {
 			</g>
 		))}
 	</svg>
-	<figcaption>
-		{schematic.icons.map((icon) => <i><img src={`/svg/tech/${icon}.svg`} alt="" width="18" height="18" /></i>)}
-		<span>esquema de arquitectura</span>
-	</figcaption>
+	<Caption icons={schematic.icons} text="esquema de arquitectura" />
 </figure>

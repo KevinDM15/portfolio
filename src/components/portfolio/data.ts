@@ -63,8 +63,31 @@ export type SchematicNode = { id: string; label: string; sub?: string; x: number
 export type SchematicLink = { from: string; to: string; label?: string };
 export type Schematic = { nodes: SchematicNode[]; links: SchematicLink[]; icons: string[] };
 
+/** a demo for the plate: a video (muted, looping) or a capture, served from public/; `icons` are the stack marks under it */
+export type Media = { kind: 'video' | 'image'; src: string; poster?: string; ratio?: '16/9' | '9/16' | '4/3'; caption: string; icons: string[] };
+export type Work = { title: string; client: { name: string; short: string; url: string }; stack: string[]; when: string; text: string; repo?: string; schematic?: Schematic; media?: Media };
+
 /** the work ledger: what can be shown in public; the rest of the work is private and lives in Experiencia */
-export const work: { title: string; client: { name: string; short: string; url: string }; stack: string[]; when: string; text: string; repo?: string; schematic: Schematic }[] = [
+export const work: Work[] = [
+	{
+		title: 'Pling, tu notificación de tecnología y curiosidades', client: { name: 'Pling', short: 'PL', url: 'https://www.youtube.com/@soypling' }, stack: [], when: '2026',
+		text: 'Shorts verticales con noticias de tecnología y curiosidades, contados por Pling. Un proyecto propio.',
+		media: { kind: 'video', src: '/media/pling.mp4', poster: '/media/pling.jpg', ratio: '9/16', caption: 'cuatro shorts de Pling', icons: [] },
+	},
+	{
+		title: 'kdesk, mi entorno de desarrollo listo en una máquina nueva', client: { name: 'kdesk', short: 'KD', url: 'https://github.com/KevinDM15/kdesk' }, stack: ['JavaScript', 'Herdr', 'Neovim', 'Bash'], when: '2026',
+		text: 'Una app de Herdr y la configuración de Neovim con un instalador paso a paso: muestra la lista de lo que falta, instala solo lo que confirmas y deja el entorno igual en cualquier máquina. Los cambios al setup se guardan con kdesk save en un repositorio git local, sin mover ni enlazar archivos. Funciona en macOS y en Windows con WSL.', repo: 'https://github.com/KevinDM15/kdesk',
+		schematic: {
+			nodes: [
+				{ id: 'inst', label: 'instalador', sub: 'checklist · paso a paso', x: 10, y: 110, w: 140, tone: 'action' },
+				{ id: 'herdr', label: 'Herdr + Neovim', sub: 'mods · layouts · config', x: 180, y: 110, w: 140 },
+				{ id: 'save', label: 'kdesk save', sub: 'git en ~/.kdesk.git', x: 350, y: 110, w: 120 },
+			],
+			links: [{ from: 'inst', to: 'herdr' }, { from: 'herdr', to: 'save' }],
+			icons: ['typescript'],
+		},
+		media: { kind: 'video', src: '/media/kdesk.mp4', poster: '/media/kdesk.jpg', ratio: '16/9', caption: 'el instalador y Herdr con Neovim', icons: ['typescript'] },
+	},
 	{
 		title: 'Este portafolio, en código abierto', client: { name: 'kevindev.co', short: 'KD', url: REPO }, stack: ['Astro', 'PixiJS', 'TypeScript'], when: '2026',
 		text: 'La landing como mapa de red con PixiJS sobre Astro, con un asistente que responde con el CV como contexto. Diseñado y construido junto a agentes de IA bajo especificaciones con criterios comprobables.', repo: REPO,

@@ -1,0 +1,17 @@
+---
+/*
+ * What a project shows on the plate: its demo when the file is in public/, otherwise its schematic. The check runs at
+ * build time, so a row whose video has not been dropped in yet still shows something true.
+ */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import Media from './Media.astro';
+import Schematic from './Schematic.astro';
+import type { Work } from '../data';
+interface Props { work: Work }
+const { work } = Astro.props;
+const demo = work.media && existsSync(join(process.cwd(), 'public', work.media.src)) ? work.media : undefined;
+---
+
+{demo && <Media media={demo} title={work.title} />}
+{!demo && work.schematic && <Schematic schematic={work.schematic} title={work.title} />}
