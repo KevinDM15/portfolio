@@ -1,0 +1,16 @@
+---
+/* a project's demo on the plate: a muted looping video or a capture, with the stack marks and a caption under it */
+import Caption from './Caption.astro';
+import type { Media } from '../data';
+interface Props { media: Media; title: string }
+const { media, title } = Astro.props;
+---
+
+<figure class="kd-media" data-ratio={media.ratio ?? '16/9'}>
+	<div class="frame">
+		{media.kind === 'video'
+			? <video src={media.src} poster={media.poster} muted loop playsinline preload="metadata" aria-label={`Demo: ${title}`} data-k="demo"></video>
+			: <img src={media.src} alt={`Demo: ${title}`} loading="lazy" />}
+	</div>
+	<Caption icons={media.icons} text={media.caption} />
+</figure>

@@ -1,0 +1,10 @@
+---
+/* the line under a figure on the plate: the stack marks as tiles, then what the figure is */
+interface Props { icons: string[]; text: string }
+const { icons, text } = Astro.props;
+---
+
+<figcaption class="kd-cap">
+	{icons.map((icon) => <i><img src={`/svg/tech/${icon}.svg`} alt="" width="18" height="18" /></i>)}
+	<span>{text}</span>
+</figcaption>
