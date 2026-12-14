@@ -72,7 +72,7 @@ export const work: Work[] = [
 	{
 		title: 'Pling, tu notificación de tecnología y curiosidades', client: { name: 'Pling', short: 'PL', url: '' }, stack: [], when: '2026',
 		text: 'Shorts verticales con noticias de tecnología y curiosidades, contados por Pling. Un proyecto propio.',
-		media: { kind: 'video', src: '/media/pling.mp4', poster: '/media/pling.jpg', ratio: '9/16', caption: 'un short de Pling', icons: [] },
+		media: { kind: 'video', src: '/media/pling.mp4', poster: '/media/pling.jpg', ratio: '9/16', caption: 'cuatro shorts de Pling', icons: [] },
 	},
 	{
 		title: 'kdesk, mi entorno de desarrollo listo en una máquina nueva', client: { name: 'kdesk', short: 'KD', url: 'https://github.com/KevinDM15/kdesk' }, stack: ['JavaScript', 'Herdr', 'Neovim', 'Bash'], when: '2026',
